@@ -58,6 +58,15 @@ const UI = {
     trustServers: "servers · 0 tracking",
     trustRedaction: "local PII redaction",
     trustPeers: "shared peer actions",
+    // The quick start and the divider that ends the everyday part of the page.
+    quickStartTitle: "Three steps to a clear answer",
+    quickStep1: "Paste a message or pick an example",
+    quickStep2: "Click Check — no sign-up or API key",
+    quickStep3: "Copy the report & call official hotlines",
+    zoneDividerText:
+      "Everyday check complete — everything below is optional (for AI agent users, judges & developers)",
+    networkDetailsSummary: "Show developer integration snippet & manifest files",
+    privacyDetailsSummary: "View technical data-boundary diagram",
     inputLabel: "The message",
     inputPlaceholder:
       "Paste the whole message, including the link. Thai, English or both.",
@@ -194,6 +203,15 @@ const UI = {
     trustServers: "เซิร์ฟเวอร์ · ไม่มีการติดตาม",
     trustRedaction: "ปิดข้อมูลส่วนตัวในเครื่อง",
     trustPeers: "การทำงานที่แชร์ให้คู่ค้า",
+    // จุดเริ่มต้นสามขั้น และเส้นแบ่งว่าส่วนทั่วไปจบตรงไหน
+    quickStartTitle: "สามขั้นตอนได้คำตอบชัดเจน",
+    quickStep1: "วางข้อความ หรือกดเคสตัวอย่าง",
+    quickStep2: "กดปุ่มตรวจ (ไม่ต้องสมัคร ไม่ต้องใส่คีย์)",
+    quickStep3: "คัดลอกร่างแจ้งความ & โทรสายด่วนทางการ",
+    zoneDividerText:
+      "ส่วนตรวจสำหรับคนทั่วไปจบตรงนี้ — ด้านล่างเป็นส่วนเสริมสำหรับผู้เชี่ยวชาญ กรรมการ และนักพัฒนา",
+    networkDetailsSummary: "ดูตัวอย่างการเชื่อมต่อและไฟล์ manifest สำหรับนักพัฒนา",
+    privacyDetailsSummary: "ดูแผนภาพขอบเขตข้อมูลทางเทคนิค",
     inputLabel: "ข้อความ",
     inputPlaceholder: "วางข้อความทั้งฉบับ รวมลิงก์ได้ ภาษาไทย ภาษาอังกฤษ หรือทั้งสองภาษา",
     channelLabel: "ข้อความมาจากไหน",

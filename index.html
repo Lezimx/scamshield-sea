@@ -73,6 +73,24 @@
         </ul>
       </section>
 
+      <section id="quick-start" class="quick-start" aria-labelledby="quick-start-title">
+        <h2 id="quick-start-title" class="quick-start-title" data-i18n="quickStartTitle">Three steps to a clear answer</h2>
+        <ol class="quick-steps">
+          <li class="quick-step">
+            <span class="quick-step-num" aria-hidden="true">1</span>
+            <span class="quick-step-text" data-i18n="quickStep1">Paste a message or pick an example</span>
+          </li>
+          <li class="quick-step">
+            <span class="quick-step-num" aria-hidden="true">2</span>
+            <span class="quick-step-text" data-i18n="quickStep2">Click Check — no sign-up or API key</span>
+          </li>
+          <li class="quick-step">
+            <span class="quick-step-num" aria-hidden="true">3</span>
+            <span class="quick-step-text" data-i18n="quickStep3">Copy the report &amp; call official hotlines</span>
+          </li>
+        </ol>
+      </section>
+
       <section id="workbench" class="workbench" aria-labelledby="workbench-title">
         <p class="section-kicker">
           <span class="num">01</span>
@@ -116,6 +134,12 @@
           <div id="draft-panel" class="draft-panel"></div>
         </div>
       </section>
+
+      <div class="zone-divider" role="note">
+        <span class="zone-divider-rule" aria-hidden="true"></span>
+        <p class="zone-divider-text" data-i18n="zoneDividerText">Everyday check complete — everything below is optional (for AI agent users, judges &amp; developers)</p>
+        <span class="zone-divider-rule" aria-hidden="true"></span>
+      </div>
 
       <section id="assistant" class="assistant" aria-labelledby="assistant-title">
         <p class="section-kicker">
@@ -196,17 +220,20 @@
         </p>
         <h2 id="network-title" data-i18n="networkTitle">Published for other agent sites</h2>
         <p class="section-note" data-i18n="networkBody">This site publishes an agent-manifest.json, a resolved network definition, a peer-link map and a bridge that shares three read-only actions with any origin. Writes and the evidence seal are never shared.</p>
-        <ul class="file-list">
-          <li><a href="agent-manifest.json" data-i18n="networkRead">Read the manifest</a> — <code>agent-manifest.json</code></li>
-          <li><a href="scamshield_sea.network.json"><code>scamshield_sea.network.json</code></a></li>
-          <li><a href="links.json"><code>links.json</code></a></li>
-          <li><a href="bridge/action-bridge.html" data-i18n="networkBridge">Read the bridge</a> — <code>bridge/action-bridge.html</code></li>
-        </ul>
+        <details class="tech-disclosure">
+          <summary data-i18n="networkDetailsSummary">Show developer integration snippet &amp; manifest files</summary>
 
-        <h3 class="peer-title" data-i18n="peerTitle">Connect in 10 seconds</h3>
-        <p class="section-note" data-i18n="peerBody">Paste this into your own network definition. Your agents can then call the three read-only bridge actions — check_message, get_reporting_steps and draft_incident_report — with no key, no signup and no server of ours. Redaction runs on this side before any answer leaves the page.</p>
-        <div class="snippet">
-          <pre class="snippet-code"><code id="peer-snippet">{
+          <ul class="file-list">
+            <li><a href="agent-manifest.json" data-i18n="networkRead">Read the manifest</a> — <code>agent-manifest.json</code></li>
+            <li><a href="scamshield_sea.network.json"><code>scamshield_sea.network.json</code></a></li>
+            <li><a href="links.json"><code>links.json</code></a></li>
+            <li><a href="bridge/action-bridge.html" data-i18n="networkBridge">Read the bridge</a> — <code>bridge/action-bridge.html</code></li>
+          </ul>
+
+          <h3 class="peer-title" data-i18n="peerTitle">Connect in 10 seconds</h3>
+          <p class="section-note" data-i18n="peerBody">Paste this into your own network definition. Your agents can then call the three read-only bridge actions — check_message, get_reporting_steps and draft_incident_report — with no key, no signup and no server of ours. Redaction runs on this side before any answer leaves the page.</p>
+          <div class="snippet">
+            <pre class="snippet-code"><code id="peer-snippet">{
   "allowed_peers": ["https://lezimx.github.io"],
   "tools": [
     {
@@ -219,14 +246,15 @@
     }
   ]
 }</code></pre>
-          <button type="button" id="copy-snippet-button" class="button button-small">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <path d="M8.5 8.5h10a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 7 20V10a1.5 1.5 0 0 1 1.5-1.5Z"></path>
-              <path d="M16.4 5.5a1.5 1.5 0 0 0-1.5-1.5H5.5A1.5 1.5 0 0 0 4 5.5v9.4a1.5 1.5 0 0 0 1.5 1.5"></path>
-            </svg>
-            <span data-i18n="peerCopy">Copy peer snippet</span>
-          </button>
-        </div>
+            <button type="button" id="copy-snippet-button" class="button button-small">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M8.5 8.5h10a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 7 20V10a1.5 1.5 0 0 1 1.5-1.5Z"></path>
+                <path d="M16.4 5.5a1.5 1.5 0 0 0-1.5-1.5H5.5A1.5 1.5 0 0 0 4 5.5v9.4a1.5 1.5 0 0 0 1.5 1.5"></path>
+              </svg>
+              <span data-i18n="peerCopy">Copy peer snippet</span>
+            </button>
+          </div>
+        </details>
       </section>
 
       <section id="privacy" aria-labelledby="privacy-title">
@@ -237,7 +265,10 @@
         <h2 id="privacy-title" data-i18n="privacyTitle">Where your message goes</h2>
         <p class="section-note" data-i18n="privacyBody">Nowhere. Redaction and matching both run in this tab from JSON and JavaScript files. There is no server, no analytics and no upload. The only outbound request the page makes is the one your own model key makes, when you start a chat.</p>
 
-        <figure class="flow-figure">
+        <details class="tech-disclosure">
+          <summary data-i18n="privacyDetailsSummary">View technical data-boundary diagram</summary>
+
+          <figure class="flow-figure">
           <figcaption class="flow-caption" data-i18n="flowCaption">The data boundary, in one line: everything below happens in this tab until you opt in.</figcaption>
           <div class="flow-scroll">
             <svg class="flow" viewBox="0 0 980 168" role="img" aria-label="Data flow: your message is redacted in the browser, matched by a zero-key rule engine, optionally sent to your own model or the consented Agent Customs peer, then hashed into a SHA-256 receipt." data-i18n-aria="flowAria">
@@ -284,7 +315,8 @@
             </svg>
           </div>
           <p class="flow-legend" data-i18n="flowLegend">Step 4 is the only one that can leave this tab, and only with your own key or after you accept the consent card. The receipt in step 5 is hashed here, so it proves the log has not moved.</p>
-        </figure>
+          </figure>
+        </details>
       </section>
 
       <p id="status" class="visually-hidden" role="status" aria-live="polite"></p>
