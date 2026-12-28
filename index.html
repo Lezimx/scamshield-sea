@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="ScamShield SEA checks a suspicious SMS, LINE message or call script against known Thai and Southeast Asian scam patterns, locally in your browser, with no API key. It never says a message is safe.">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#F7F5F0">
+    <title>ScamShield SEA — check a scam message, privately</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="canonical" href="https://lezimx.github.io/scamshield-sea/">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Newsreader:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="css/styles.css">
+    <script type="module" src="js/app.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#workbench">Skip to the workbench</a>
+
+    <header class="site-header">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" focusable="false" aria-hidden="true">
+            <path class="mark-shield" d="M16 2.9 26.6 6.9v9.3c0 6.9-4.6 11.9-10.6 13.2C10 28.1 5.4 23.1 5.4 16.2V6.9Z"></path>
+            <path class="mark-wave" d="M10.7 17.4a5.3 5.3 0 0 1 10.6 0"></path>
+            <path class="mark-wave" d="M13.8 17.4a2.2 2.2 0 0 1 4.4 0"></path>
+            <circle class="mark-dot" cx="16" cy="17.4" r="1"></circle>
+          </svg>
+        </span>
+        <span class="brand-text">ScamShield <strong>SEA</strong></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#workbench" data-i18n="navWorkbench">Workbench</a>
+        <a href="#channels" data-i18n="navChannels">Official channels</a>
+        <a href="#network" data-i18n="navNetwork">Agent network</a>
+        <a href="#receipts" data-i18n="navReceipts">Receipts</a>
+      </nav>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" class="lang-button" data-lang="en">EN</button>
+        <button type="button" class="lang-button" data-lang="th">ไทย</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <p class="eyebrow" data-i18n="brandTag">Scam desk for Thailand &amp; Southeast Asia</p>
+        <h1 id="hero-title" data-i18n="heroTitle">Check a suspicious message before you pay.</h1>
+        <p class="hero-body" data-i18n="heroBody">Paste the SMS, the LINE message or the call script. A deterministic rule engine, written from the guidance of AOC 1441, the Bank of Thailand, ScamShield 1799 and NSRC 997, reads it here in your browser and tells you what it recognises — and what to do next.</p>
+        <p class="badge badge--live" data-i18n="zeroKey">Zero keys. Zero uploads. Runs entirely in this tab.</p>
+        <p class="hero-caution" data-i18n="heroCaution">ScamShield never says a message is safe. It says how strongly a known Southeast Asian scam pattern matches, and it always tells you where to check.</p>
+        <h2 id="trust-title" class="visually-hidden" data-i18n="trustTitle">What this build guarantees</h2>
+        <ul class="trust-strip" aria-labelledby="trust-title">
+          <li class="trust-metric">
+            <span class="trust-figure">5</span>
+            <span class="trust-label" data-i18n="trustAuthorities">SEA authorities cited</span>
+          </li>
+          <li class="trust-metric">
+            <span class="trust-figure">0</span>
+            <span class="trust-label" data-i18n="trustServers">servers · 0 tracking</span>
+          </li>
+          <li class="trust-metric">
+            <span class="trust-figure">100%</span>
+            <span class="trust-label" data-i18n="trustRedaction">local PII redaction</span>
+          </li>
+          <li class="trust-metric">
+            <span class="trust-figure">3</span>
+            <span class="trust-label" data-i18n="trustPeers">shared peer actions</span>
+          </li>
+        </ul>
+      </section>
+
+      <section id="workbench" class="workbench" aria-labelledby="workbench-title">
+        <p class="section-kicker">
+          <span class="num">01</span>
+          <span class="lbl" data-i18n="kickerWorkbench">Workbench</span>
+        </p>
+        <h2 id="workbench-title" class="visually-hidden">Message workbench</h2>
+
+        <div class="workbench-input">
+          <form id="check-form" novalidate>
+            <label class="field-label" for="message-input" data-i18n="inputLabel">The message</label>
+            <textarea id="message-input" class="input input-area" rows="9" maxlength="6000" data-i18n-placeholder="inputPlaceholder" placeholder="Paste the whole message, including the link. Thai, English or both."></textarea>
+            <div class="field-row">
+              <div class="field">
+                <label class="field-label" for="channel-select" data-i18n="channelLabel">Where did it come from?</label>
+                <select id="channel-select" class="input">
+                  <option value="sms" data-i18n="channelSms">SMS</option>
+                  <option value="line" data-i18n="channelLine">LINE</option>
+                  <option value="whatsapp" data-i18n="channelWhatsapp">WhatsApp</option>
+                  <option value="call" data-i18n="channelCall">Phone call</option>
+                  <option value="email" data-i18n="channelEmail">Email</option>
+                  <option value="other" data-i18n="channelOther">Something else</option>
+                </select>
+              </div>
+              <div class="field field-actions">
+                <button type="submit" class="button button-primary" data-i18n="checkButton">Check this message</button>
+                <button type="button" id="clear-button" class="button button-quiet" data-i18n="clearButton">Clear</button>
+              </div>
+            </div>
+          </form>
+
+          <section class="demos" aria-labelledby="demos-title">
+            <h3 id="demos-title" data-i18n="demosTitle">Five cases, one click each</h3>
+            <p class="section-note" data-i18n="demosBody">Four scams that circulate here, and one genuine bank alert. The last one exists to show that the engine does not flag everything.</p>
+            <div id="demo-list" class="demo-list"></div>
+            <noscript><p>Please turn on JavaScript: the engine runs in your browser and has no server.</p></noscript>
+          </section>
+        </div>
+
+        <div class="workbench-result">
+          <div id="verdict-panel" class="verdict-panel" aria-live="polite"></div>
+          <div id="draft-panel" class="draft-panel"></div>
+        </div>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-title">
+        <p class="section-kicker">
+          <span class="num">02</span>
+          <span class="lbl" data-i18n="kickerNetwork">Agent network</span>
+        </p>
+        <h2 id="assistant-title" data-i18n="assistantTitle">Ask the agent network</h2>
+        <p data-i18n="assistantBody">Three local agents — a coordinator, a pattern analyst and a report drafter — run on your own model key, in this tab, plus one consented peer link to Agent Customs, an outside site-security auditor that is contacted only when you agree on a consent card. They call the same actions as the buttons above.</p>
+        <p class="assistant-note" data-i18n="assistantMyKey">Bring your own key. It is stored in this browser and goes only to the model router you choose.</p>
+        <p id="assistant-status" class="assistant-status" role="status">Connecting the agent network…</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-tools">
+            <div data-ns-slot="agents"></div>
+            <details class="assistant-settings">
+              <summary>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M3.5 8h7"></path>
+                  <path d="M16.5 8h4"></path>
+                  <path d="M13.5 5.7v4.6"></path>
+                  <path d="M3.5 16h3"></path>
+                  <path d="M12.5 16h8"></path>
+                  <path d="M9.5 13.7v4.6"></path>
+                </svg>
+                <span>AI model settings</span>
+              </summary>
+              <div data-ns-slot="settings"></div>
+            </details>
+          </div>
+          <div data-ns-slot="chat"></div>
+        </div>
+      </section>
+
+      <section id="channels" aria-labelledby="channels-title">
+        <p class="section-kicker">
+          <span class="num">03</span>
+          <span class="lbl" data-i18n="kickerChannels">Official channels</span>
+        </p>
+        <h2 id="channels-title" data-i18n="channelsTitle">Official channels, not ours</h2>
+        <p class="section-note" data-i18n="channelsBody">These are the numbers the rules cite. ScamShield is not affiliated with any of them, and a call to them costs nothing.</p>
+        <div id="channel-list" class="channel-list"></div>
+      </section>
+
+      <section id="receipts" aria-labelledby="receipts-title">
+        <p class="section-kicker">
+          <span class="num">04</span>
+          <span class="lbl" data-i18n="kickerReceipts">Sealed receipts</span>
+        </p>
+        <h2 id="receipts-title" data-i18n="receiptTitle">Sealed evidence receipts</h2>
+        <p class="section-note" data-i18n="receiptBody">Sealing computes a SHA-256 hash of the redacted evidence with Web Crypto and keeps it in this browser only. Receipts chain to the one before, so an edited log no longer verifies.</p>
+        <div class="receipt-actions">
+          <button type="button" id="verify-button" class="button button-small">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M12 3.2a8.8 8.8 0 1 0 0 17.6 8.8 8.8 0 1 0 0-17.6Z"></path>
+              <path d="M7.9 12.3l2.8 2.8 5.4-5.6"></path>
+            </svg>
+            <span data-i18n="receiptVerifyButton">Verify the whole log</span>
+          </button>
+          <button type="button" id="tamper-button" class="button button-small button-quiet" disabled>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M19.6 12a7.6 7.6 0 1 1-2.3-5.4"></path>
+              <path d="M20.4 4.6v4.8h-4.8"></path>
+            </svg>
+            <span data-i18n="tamperButton">Simulate 1-byte tamper</span>
+          </button>
+          <button type="button" id="clear-log-button" class="button button-small button-quiet" data-i18n="receiptClear">Clear the log</button>
+        </div>
+        <p id="receipts-status" class="receipts-status" role="status"></p>
+        <p class="section-note tamper-note" data-i18n="tamperBody">Trust the hash, not us: edit one byte of a receipt — in a throwaway copy, never in your log — and verification has to fail.</p>
+        <div id="tamper-result" class="tamper-result" aria-live="polite"></div>
+        <div id="receipt-list" class="receipt-list"></div>
+      </section>
+
+      <section id="network" aria-labelledby="network-title">
+        <p class="section-kicker">
+          <span class="num">05</span>
+          <span class="lbl" data-i18n="kickerBridge">Peer bridge</span>
+        </p>
+        <h2 id="network-title" data-i18n="networkTitle">Published for other agent sites</h2>
+        <p class="section-note" data-i18n="networkBody">This site publishes an agent-manifest.json, a resolved network definition, a peer-link map and a bridge that shares three read-only actions with any origin. Writes and the evidence seal are never shared.</p>
+        <ul class="file-list">
+          <li><a href="agent-manifest.json" data-i18n="networkRead">Read the manifest</a> — <code>agent-manifest.json</code></li>
+          <li><a href="scamshield_sea.network.json"><code>scamshield_sea.network.json</code></a></li>
+          <li><a href="links.json"><code>links.json</code></a></li>
+          <li><a href="bridge/action-bridge.html" data-i18n="networkBridge">Read the bridge</a> — <code>bridge/action-bridge.html</code></li>
+        </ul>
+
+        <h3 class="peer-title" data-i18n="peerTitle">Connect in 10 seconds</h3>
+        <p class="section-note" data-i18n="peerBody">Paste this into your own network definition. Your agents can then call the three read-only bridge actions — check_message, get_reporting_steps and draft_incident_report — with no key, no signup and no server of ours. Redaction runs on this side before any answer leaves the page.</p>
+        <div class="snippet">
+          <pre class="snippet-code"><code id="peer-snippet">{
+  "allowed_peers": ["https://lezimx.github.io"],
+  "tools": [
+    {
+      "name": "scamshield_sea",
+      "type": "peer",
+      "url": "https://lezimx.github.io/scamshield-sea/scamshield_sea",
+      "bridge": "https://lezimx.github.io/scamshield-sea/bridge/action-bridge.html",
+      "methods": ["check_message", "get_reporting_steps", "draft_incident_report"],
+      "effect": "read"
+    }
+  ]
+}</code></pre>
+          <button type="button" id="copy-snippet-button" class="button button-small">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M8.5 8.5h10a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 7 20V10a1.5 1.5 0 0 1 1.5-1.5Z"></path>
+              <path d="M16.4 5.5a1.5 1.5 0 0 0-1.5-1.5H5.5A1.5 1.5 0 0 0 4 5.5v9.4a1.5 1.5 0 0 0 1.5 1.5"></path>
+            </svg>
+            <span data-i18n="peerCopy">Copy peer snippet</span>
+          </button>
+        </div>
+      </section>
+
+      <section id="privacy" aria-labelledby="privacy-title">
+        <p class="section-kicker">
+          <span class="num">06</span>
+          <span class="lbl" data-i18n="kickerPrivacy">Data boundary</span>
+        </p>
+        <h2 id="privacy-title" data-i18n="privacyTitle">Where your message goes</h2>
+        <p class="section-note" data-i18n="privacyBody">Nowhere. Redaction and matching both run in this tab from JSON and JavaScript files. There is no server, no analytics and no upload. The only outbound request the page makes is the one your own model key makes, when you start a chat.</p>
+
+        <figure class="flow-figure">
+          <figcaption class="flow-caption" data-i18n="flowCaption">The data boundary, in one line: everything below happens in this tab until you opt in.</figcaption>
+          <div class="flow-scroll">
+            <svg class="flow" viewBox="0 0 980 168" role="img" aria-label="Data flow: your message is redacted in the browser, matched by a zero-key rule engine, optionally sent to your own model or the consented Agent Customs peer, then hashed into a SHA-256 receipt." data-i18n-aria="flowAria">
+              <text class="flow-cap" x="20" y="22" data-i18n="flowCapLocal">IN THIS TAB · NO UPLOAD</text>
+              <text class="flow-cap flow-cap--out" x="588" y="22" data-i18n="flowCapOptIn">OUTBOUND · OPT-IN ONLY</text>
+              <text class="flow-cap" x="804" y="22" data-i18n="flowCapSeal">IN THIS TAB · SEALED</text>
+
+              <rect class="flow-band flow-band--local" x="16" y="34" width="544" height="118" rx="4"></rect>
+              <rect class="flow-band flow-band--out" x="584" y="34" width="196" height="118" rx="4"></rect>
+              <rect class="flow-band flow-band--local" x="800" y="34" width="164" height="118" rx="4"></rect>
+
+              <path class="flow-boundary" d="M572 28 V160"></path>
+
+              <rect class="flow-node" x="28" y="50" width="166" height="86" rx="3"></rect>
+              <text class="flow-step" x="40" y="70">01</text>
+              <text class="flow-title" x="40" y="93" data-i18n="flow1Title">Visitor message</text>
+              <text class="flow-sub" x="40" y="115" data-i18n="flow1Sub">never leaves this tab</text>
+
+              <rect class="flow-node" x="204" y="50" width="166" height="86" rx="3"></rect>
+              <text class="flow-step" x="216" y="70">02</text>
+              <text class="flow-title" x="216" y="93" data-i18n="flow2Title">Local PII redaction</text>
+              <text class="flow-sub" x="216" y="115" data-i18n="flow2Sub">phone · bank · ID stripped</text>
+
+              <rect class="flow-node" x="380" y="50" width="166" height="86" rx="3"></rect>
+              <text class="flow-step" x="392" y="70">03</text>
+              <text class="flow-title" x="392" y="93" data-i18n="flow3Title">SEA rule engine</text>
+              <text class="flow-sub" x="392" y="115" data-i18n="flow3Sub">deterministic · zero key</text>
+
+              <path class="flow-arrow" d="M562 93 H580"></path>
+              <path class="flow-arrow-head" d="M580 89 L587 93 L580 97 Z"></path>
+
+              <rect class="flow-node flow-node--out" x="596" y="50" width="172" height="86" rx="3"></rect>
+              <text class="flow-step" x="608" y="70">04</text>
+              <text class="flow-title" x="608" y="93" data-i18n="flow4Title">BYOK agents / peer</text>
+              <text class="flow-sub" x="608" y="115" data-i18n="flow4Sub">BYOK · Agent Customs</text>
+
+              <path class="flow-arrow" d="M782 93 H796"></path>
+              <path class="flow-arrow-head" d="M796 89 L803 93 L796 97 Z"></path>
+
+              <rect class="flow-node" x="812" y="50" width="140" height="86" rx="3"></rect>
+              <text class="flow-step" x="824" y="70">05</text>
+              <text class="flow-title" x="824" y="93" data-i18n="flow5Title">SHA-256 receipt</text>
+              <text class="flow-sub" x="824" y="115" data-i18n="flow5Sub">Web Crypto seal</text>
+            </svg>
+          </div>
+          <p class="flow-legend" data-i18n="flowLegend">Step 4 is the only one that can leave this tab, and only with your own key or after you accept the consent card. The receipt in step 5 is hashed here, so it proves the log has not moved.</p>
+        </figure>
+      </section>
+
+      <p id="status" class="visually-hidden" role="status" aria-live="polite"></p>
+    </main>
+
+    <footer class="site-footer">
+      <p data-i18n="footerNote">ScamShield SEA is a demo for the Open Agentic Web Challenge. It gives calibrated pattern matches and official contacts, not legal advice and not a clean bill of health.</p>
+      <p class="footer-meta">Open Agentic Web MVP Profile 0.3 · <a href="https://github.com/cognizant-ai-labs/agentic-web">spec</a> · MIT</p>
+    </footer>
+  </body>
+</html>

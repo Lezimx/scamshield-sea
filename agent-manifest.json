@@ -1,0 +1,88 @@
+{
+  "brand": "ScamShield SEA",
+  "networks": [
+    {
+      "name": "scamshield_sea",
+      "front_man": "scamshield_coordinator",
+      "hocon": "./scamshield_sea.network.json",
+      "description": "Check a suspicious SMS, LINE message or call script against known Thai and Southeast Asian scam patterns, get the official reporting steps, draft an incident report in English and Thai, and seal a SHA-256 evidence receipt. Deterministic, zero-key, and the visitor's phone number, accounts and ID never leave the page.",
+      "tags": [
+        "agentified-website",
+        "open-agentic-web",
+        "scam-detection",
+        "thailand",
+        "southeast-asia",
+        "privacy-first"
+      ],
+      "sample_queries": [
+        "Is this SMS real? \"[KBank] บัญชีของท่านถูกระงับ กรุณายืนยันตัวตนภายใน 24 ชั่วโมง ที่ https://kbank-secure-verify.com/th/auth\"",
+        "Someone from the DSI says I am in a money-laundering case and wants a video call. What do I do?",
+        "Show me the click-and-earn task scam case, and tell me why it is a scam.",
+        "Where do I report this in Thailand, and what number do I call to freeze the transfer?",
+        "Draft the incident report in Thai so I can take it to the bank.",
+        "Seal this check so I have a hash I can show the police."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://montbaga.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the partner network in allowed_peers (Agent Customs, https://montbaga.github.io/agent-customs/agent_customs), and only after the visitor agrees on a consent card that names the origin and the request. Nothing else is contacted, and the visitor's key is never sent to a peer."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "scamshield_sea",
+    "front_man": "scamshield_coordinator",
+    "available": false,
+    "reason": "This is a static bundle. A public MCP facade needs an application host, so the five site actions are the grounded capabilities instead."
+  },
+  "theme": {
+    "primary": "#1B365D"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "scamshield_sea",
+        "front_man": "scamshield_coordinator",
+        "aliases": [
+          "scamshield_sea",
+          "scamshield_coordinator"
+        ],
+        "url": "scamshield_sea"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "check_message",
+      "get_reporting_steps",
+      "draft_incident_report",
+      "load_demo_case",
+      "seal_evidence_receipt"
+    ]
+  }
+}
